@@ -1,0 +1,5 @@
+id: data_agent
+description: "Fetch clinical evidence from PubMed"
+path: "../agents/data_agent.py"
+inputs: ["query", "patient_data"]
+outputs: ["evidence_data"]

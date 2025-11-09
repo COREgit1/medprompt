@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPrompt - AI Medical Diagnostic Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 5C11.716 5 5 11.716 5 20C5 28.284 11.716 35 20 35C28.284 35 35 28.284 35 20C35 11.716 28.284 5 20 5Z" stroke="#ffffff" stroke-width="2"/>
+                    <path d="M20 13V27M13 20H27" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h1>MedPrompt</h1>
+            </div>
+            <p class="subtitle">AI-Powered Medical Diagnostic Assistant</p>
+        </header>
+
+        <div class="warning-banner">
+            ⚠️ <strong>Research Tool Only:</strong> All diagnoses must be reviewed by licensed medical professionals. Not for clinical use without human oversight.
+        </div>
+
+        <div class="info-section">
+            <h2>What is MedPrompt?</h2>
+            <p>MedPrompt is an AI-powered medical diagnostic assistant that analyzes patient cases and generates evidence-based differential diagnoses. It helps healthcare providers quickly identify potential conditions by combining advanced AI reasoning with real medical evidence from trusted sources.</p>
+            
+            <h3>How It Works</h3>
+            <ol>
+                <li><strong>Evidence Retrieval:</strong> Searches PubMed and medical databases for relevant clinical evidence based on patient symptoms</li>
+                <li><strong>Quality Verification:</strong> Scores and filters evidence to ensure only high-quality medical guidelines are used</li>
+                <li><strong>AI Analysis:</strong> Uses Dobby-70B (specialized medical AI) to analyze patient data and generate 3 differential diagnoses</li>
+                <li><strong>Structured Report:</strong> Delivers clear recommendations including diagnostic tests and immediate management steps</li>
+            </ol>
+
+            <h3>Why It's Helpful</h3>
+            <ul>
+                <li><strong>Saves Time:</strong> Quickly generates comprehensive differential diagnoses in minutes</li>
+                <li><strong>Evidence-Based:</strong> All recommendations backed by current medical literature and guidelines</li>
+                <li><strong>Comprehensive:</strong> Provides 3 possible diagnoses with confidence levels, not just one answer</li>
+                <li><strong>Decision Support:</strong> Helps clinicians consider multiple possibilities and plan next steps</li>
+            </ul>
+
+            <h3>Powered by Advanced AI</h3>
+            <p><strong>ROMA Framework:</strong> Uses hierarchical task decomposition to break down complex medical queries into smaller, manageable tasks that can be processed in parallel - making analysis faster and more thorough.</p>
+            <p><strong>Dobby-70B:</strong> A 70-billion parameter medical language model specifically trained for clinical reasoning. It understands medical terminology, interprets lab results, and generates clinically sound differential diagnoses based on evidence.</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Patient Information</h2>
+                <form id="patientForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" required min="0" max="120" placeholder="43">
+                        </div>
+                        <div class="form-group">
+                            <label for="sex">Sex</label>
+                            <select id="sex" name="sex" required>
+                                <option value="">Select...</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                                <option value="O">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="symptoms">Symptoms & Lab Results</label>
+                        <p class="field-hint">Describe symptoms, paste lab results, or include any clinical findings</p>
+                        <textarea id="symptoms" name="symptoms" required rows="8" placeholder="Example:
+- Persistent cough and night sweats for 3 weeks
+- Mild fever (38.2°C)
+
+Lab Results:
+- CRP: 12.5 mg/L (elevated)
+- WBC: 9.8 ×10⁹/L
+- Hemoglobin: 14.2 g/dL
+- ESR: 45 mm/hr
+- Chest X-ray: bilateral infiltrates
+
+You can paste complete lab reports here."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="query">Clinical Query</label>
+                        <input type="text" id="query" name="query" required placeholder="E.g., chronic cough fever differential diagnosis">
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span class="btn-text">Analyze Patient</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span> Analyzing...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Diagnostic Report</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Evidence Found</div>
+                        <div class="stat-value" id="evidenceCount">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Verified Sources</div>
+                        <div class="stat-value" id="verifiedCount">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Report Time</div>
+                        <div class="stat-value" id="reportTime">-</div>
+                    </div>
+                </div>
+
+                <div class="report-card" id="diagnosisSection" style="display: none;">
+                    <h3>Diagnostic Suggestions</h3>
+                    <div id="diagnosisContent"></div>
+                </div>
+
+                <div class="report-card" id="testsSection" style="display: none;">
+                    <h3>Recommended Tests</h3>
+                    <div id="testsContent"></div>
+                </div>
+
+                <div class="report-card" id="actionsSection" style="display: none;">
+                    <h3>Immediate Actions</h3>
+                    <div id="actionsContent"></div>
+                </div>
+
+                <div class="report-card" id="reasoningSection" style="display: none;">
+                    <h3>Clinical Reasoning</h3>
+                    <div id="reasoningContent"></div>
+                </div>
+
+                <div class="report-card" id="rawReportSection" style="display: none;">
+                    <h3>Diagnostic Assessment</h3>
+                    <div id="rawReportContent"></div>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <h3>⚠️ Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>MedPrompt v1.0 | Powered by Dobby-70B & PubMed | <a href="https://github.com/sentient-agi/ROMA" target="_blank">ROMA Framework</a></p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+id: explain_agent
+description: "Use Dobby to reason over patient + evidence"
+path: "../agents/explain_agent.py"
+inputs: ["patient_data", "verified_context"]
+outputs: ["explanation"]

@@ -1,0 +1,5 @@
+id: verify_agent
+description: "Filter and score evidence"
+path: "../agents/verify_agent.py"
+inputs: ["evidence_data"]
+outputs: ["verified_context"]

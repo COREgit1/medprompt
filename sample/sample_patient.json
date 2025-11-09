@@ -1,0 +1,9 @@
+{
+  "patient_data": {
+    "age": 43,
+    "sex": "M",
+    "symptoms": "persistent cough, night sweats, mild fever for 3 weeks",
+    "lab_results": {"CRP": 12.5, "WBC": 9.8}
+  },
+  "query": "chronic cough fever differential diagnosis"
+}

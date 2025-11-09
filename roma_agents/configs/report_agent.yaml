@@ -1,0 +1,5 @@
+id: report_agent
+description: "Format explanation into a report"
+path: "../agents/report_agent.py"
+inputs: ["explanation"]
+outputs: ["final_report"]
